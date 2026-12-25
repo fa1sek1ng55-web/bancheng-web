@@ -1,6 +1,8 @@
 // 伴程 v2.0 · 交互逻辑 + 滚动视差与渐显动画引擎
 
 const STORAGE_KEY = "bancheng_state_v1";
+// 如需直连接收表单（如 Formspree / Supabase Edge Function），填入 URL 即可自动 POST 上报
+const BETA_FORM_ENDPOINT = "";
 
 function createDefaultState() {
   return {
@@ -87,6 +89,8 @@ const intentModalBodyEl = document.getElementById("intentModalBody");
 const profileFormModalEl = document.getElementById("profileFormModal");
 const feedbackModalEl = document.getElementById("feedbackModal");
 const termsModalEl = document.getElementById("termsModal");
+const betaModalEl = document.getElementById("betaModal");
+const betaModalBodyEl = document.getElementById("betaModalBody");
 const toastEl = document.getElementById("toast");
 
 function getOptionById(id) {
@@ -586,7 +590,8 @@ function syncBodyScroll() {
     !intentModalEl.hidden ||
     !profileFormModalEl.hidden ||
     !feedbackModalEl.hidden ||
-    !termsModalEl.hidden;
+    !termsModalEl.hidden ||
+    !betaModalEl.hidden;
   document.body.classList.toggle("no-scroll", anyOpen);
 }
 
@@ -872,6 +877,146 @@ function renderFaq() {
   });
 }
 
+// 首批内测登记弹窗 & 一键复制反馈卡
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // 降级到传统方式
+    }
+  }
+  const textarea = document.createElement("textarea");
+  textarea.value = text;
+  textarea.style.position = "fixed";
+  textarea.style.opacity = "0";
+  document.body.appendChild(textarea);
+  textarea.select();
+  let ok = false;
+  try {
+    ok = document.execCommand("copy");
+  } catch {
+    ok = false;
+  }
+  document.body.removeChild(textarea);
+  return ok;
+}
+
+function openBetaModal() {
+  const selectedTitles = state.selectedRuleIds
+    .map((id) => getOptionById(id)?.title)
+    .filter(Boolean);
+
+  const rulesHtml =
+    selectedTitles.length > 0
+      ? selectedTitles.map((t) => `<span class="match-tag hit">${ICONS.check}<span>${escapeHtml(t)}</span></span>`).join("")
+      : `<span class="match-tag pending">暂未选择底线（建议先选 2 项）</span>`;
+
+  betaModalBodyEl.innerHTML = `
+    <div class="beta-rules-preview">
+      <strong>已带入你当前选中的核心底线</strong>
+      ${rulesHtml}
+    </div>
+    <form id="betaForm">
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label" for="betaDecade">你的年代</label>
+          <select id="betaDecade" class="form-control">
+            <option value="70 后" ${state.userProfile.decade === "70 后" ? "selected" : ""}>70 后</option>
+            <option value="80 后" ${state.userProfile.decade === "80 后" ? "selected" : ""}>80 后</option>
+            <option value="90 后" ${state.userProfile.decade === "90 后" ? "selected" : ""}>90 后</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="betaCity">所在城市</label>
+          <input type="text" id="betaCity" class="form-control" value="${escapeHtml(state.userProfile.city)}" placeholder="例如：上海 / 杭州 / 成都" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="betaSuggestion">最想补充的底线或建议（选填）</label>
+        <textarea id="betaSuggestion" class="form-control" rows="3" placeholder="例如：希望增加是否养宠物、父母养老边界、出差频率等"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="betaContact">称呼与联系方式（选填，方便内测通知）</label>
+        <input type="text" id="betaContact" class="form-control" placeholder="微信或邮箱均可，仅用于内测联络" />
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn-outline-sm" data-beta-cancel>取消</button>
+        <button type="submit" class="btn-apple-primary" style="height:36px;font-size:13px;">生成我的内测反馈卡</button>
+      </div>
+    </form>
+  `;
+
+  betaModalBodyEl.querySelector("[data-beta-cancel]").addEventListener("click", () => closeModal(betaModalEl));
+  document.getElementById("betaForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const decade = document.getElementById("betaDecade").value;
+    const city = document.getElementById("betaCity").value.trim() || "未填写";
+    const suggestion = document.getElementById("betaSuggestion").value.trim();
+    const contact = document.getElementById("betaContact").value.trim();
+
+    const payload = {
+      decade,
+      city,
+      selectedRules: selectedTitles,
+      suggestion,
+      contact,
+      submittedAt: new Date().toISOString()
+    };
+
+    try {
+      const prev = JSON.parse(localStorage.getItem("bancheng_beta_submissions") || "[]");
+      prev.push(payload);
+      localStorage.setItem("bancheng_beta_submissions", JSON.stringify(prev));
+    } catch {
+      // 忽略存储限制
+    }
+
+    let remoteHint = "已保存在当前浏览器。点击下方按钮一键复制，直接发给发起人即可。";
+    if (BETA_FORM_ENDPOINT) {
+      try {
+        const res = await fetch(BETA_FORM_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) remoteHint = "已成功提交至内测登记表，你也可以复制下方摘要留存。";
+      } catch {
+        remoteHint = "网络提交未完成，已为你生成本地反馈卡，可直接复制发送。";
+      }
+    }
+
+    const summaryLines = [
+      "【伴程 · 首批内测登记】",
+      `年代：${decade}`,
+      `城市：${city}`,
+      `我的两点底线：${selectedTitles.length > 0 ? selectedTitles.join(" + ") : "暂未选择"}`
+    ];
+    if (suggestion) summaryLines.push(`补充建议：${suggestion}`);
+    if (contact) summaryLines.push(`联系方式：${contact}`);
+    const summaryText = summaryLines.join("\n");
+
+    betaModalBodyEl.innerHTML = `
+      <p style="margin:0 0 8px;font-size:13.5px;color:var(--ink-secondary);">${remoteHint}</p>
+      <div class="beta-summary-box" id="betaSummaryBox">${escapeHtml(summaryText)}</div>
+      <div class="form-actions">
+        <button type="button" class="btn-outline-sm" id="btnBetaBack">重新填写</button>
+        <button type="button" class="btn-trust-sm" style="height:36px;padding:0 18px;font-size:13px;" id="btnCopyBeta">一键复制发给发起人</button>
+      </div>
+    `;
+
+    document.getElementById("btnBetaBack").addEventListener("click", openBetaModal);
+    document.getElementById("btnCopyBeta").addEventListener("click", async () => {
+      const ok = await copyText(summaryText);
+      showToast(ok ? "反馈卡已复制，直接粘贴发送即可" : "请长按或选中文本框手动复制");
+    });
+    showToast("已生成你的内测反馈卡");
+  });
+
+  openModal(betaModalEl);
+}
+
 // 事件绑定
 function bindEvents() {
   document.getElementById("btnResetRules").addEventListener("click", () => {
@@ -917,6 +1062,8 @@ function bindEvents() {
 
   document.getElementById("btnOpenFeedback").addEventListener("click", () => openModal(feedbackModalEl));
   document.getElementById("footerOpenFeedback").addEventListener("click", () => openModal(feedbackModalEl));
+  document.getElementById("btnOpenBeta").addEventListener("click", openBetaModal);
+  document.getElementById("footerOpenBeta").addEventListener("click", openBetaModal);
   document.getElementById("footerOpenTerms").addEventListener("click", () => openModal(termsModalEl));
 
   document.getElementById("btnCloseDrawer").addEventListener("click", closeProfileDrawer);
@@ -929,7 +1076,7 @@ function bindEvents() {
     });
   });
 
-  [intentModalEl, profileFormModalEl, feedbackModalEl, termsModalEl].forEach((modal) => {
+  [intentModalEl, profileFormModalEl, feedbackModalEl, termsModalEl, betaModalEl].forEach((modal) => {
     modal.addEventListener("click", (e) => {
       if (e.target === modal) closeModal(modal);
     });
@@ -938,7 +1085,7 @@ function bindEvents() {
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
     if (profileDrawerEl.classList.contains("open")) closeProfileDrawer();
-    [intentModalEl, profileFormModalEl, feedbackModalEl, termsModalEl].forEach((modal) => {
+    [intentModalEl, profileFormModalEl, feedbackModalEl, termsModalEl, betaModalEl].forEach((modal) => {
       if (!modal.hidden) closeModal(modal);
     });
   });

@@ -1244,6 +1244,70 @@ main {
   color: var(--ink-muted);
 }
 
+/* 首批内测登记引导条 */
+.beta-banner {
+  margin-top: 22px;
+  border-radius: var(--r-xl);
+  padding: 28px 32px;
+  background: linear-gradient(125deg, #1d1d1f 0%, #3a2328 100%);
+  color: var(--ink-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.beta-banner-copy {
+  max-width: 560px;
+}
+
+.beta-banner-copy h3 {
+  margin: 0 0 6px;
+  font-size: clamp(19px, 2.2vw, 23px);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.beta-banner-copy p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(245, 245, 247, 0.78);
+}
+
+.beta-rules-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: var(--surface-silver);
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.beta-rules-preview strong {
+  color: var(--ink);
+  width: 100%;
+  font-size: 12.5px;
+  margin-bottom: 2px;
+}
+
+.beta-summary-box {
+  margin: 12px 0 16px;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  background: var(--surface-silver);
+  border: 1px solid var(--hairline-strong);
+  font-size: 13.5px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  color: var(--ink);
+  user-select: all;
+}
+
 /* =========================
    5. 常见问题与 Apple 极简页脚
    ========================= */
