@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>伴程 - 面向 70 后、80 后与 90 后的诚意再婚平台</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Apple 风 52px 毛玻璃顶部导航 -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="伴程首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 15a7 7 0 0 1 14 0" />
+            <line x1="3.5" y1="15" x2="20.5" y2="15" />
+          </svg>
+        </span>
+        <span class="brand-wordmark">伴程</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#rules" class="nav-link">两点底线</a>
+        <a href="#discover" class="nav-link">精选档案</a>
+        <a href="#privacy" class="nav-link">隐私与核验</a>
+        <a href="#faq" class="nav-link">常见问题</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="nav-btn-ghost" id="btnOpenProfileForm">
+          <svg class="icon icon-sm" viewBox="0 0 24 24">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span class="label-text">我的档案</span>
+        </button>
+        <button type="button" class="nav-btn-primary" id="btnOpenIntent">
+          <span>意向中心</span>
+          <span class="count-badge" id="intentCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. 苹果风居中艺术排版主视觉 -->
+    <section class="hero-stage">
+      <div class="container">
+        <p class="hero-tag hero-anim-1">专为 70 后、80 后与 90 后离异单身打造</p>
+        <h1 class="hero-display hero-anim-2">后半程，<br />从两点底线开始。</h1>
+        <p class="hero-lead hero-anim-3">
+          经历过婚姻的人，更清楚什么不可妥协。不靠繁杂问卷消耗精力，先定下 2 项核心底线贯穿全程；初筛匿名自由，双向有意后再开启实名核验。
+        </p>
+
+        <div class="hero-actions hero-anim-3">
+          <a href="#rules" class="btn-apple-primary">选定我的两点底线</a>
+          <a href="#privacy" class="btn-apple-link">
+            <span>了解核验方式</span>
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></svg>
+          </a>
+        </div>
+
+        <div class="hero-cinema-wrap hero-anim-4" id="heroCinemaWrap">
+          <div class="hero-cinema">
+            <img src="assets/hero.jpg" alt="午后窗边温暖的原木咖啡桌，两杯拿铁与一本翻开的书" />
+            <div class="hero-cinema-overlay">
+              <span class="cinema-caption">
+                <span class="cinema-caption-dot" aria-hidden="true"></span>
+                <span>克制、体面、不打扰的诚意相逢</span>
+              </span>
+              <div class="cinema-pills">
+                <span class="cinema-pill">两点底线贯穿全程</span>
+                <span class="cinema-pill">双向有意再实名核验</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 深邃曜石黑剧场区：艺术数字 + 8 项底线选择台 -->
+    <section class="obsidian-section" id="rules">
+      <div class="container">
+        <div class="obsidian-header reveal">
+          <span class="art-numeral" aria-hidden="true">2</span>
+          <h2 class="obsidian-title">只选两件事。贯穿每一次相遇。</h2>
+          <p class="obsidian-desc">
+            无论是 70 后看重的家庭边界、80 后关注的子女抚养，还是 90 后在意的相处节奏，选出 2 项，让每一次推荐都真正为你服务。
+          </p>
+          <div class="decade-presets" id="decadePresets"></div>
+        </div>
+
+        <div class="rules-toolbar-dark reveal reveal-delay-1">
+          <span class="dark-counter">已锁定 <strong id="selectedCount">0</strong> / 2 项底线</span>
+          <div class="dark-toolbar-links">
+            <button type="button" class="dark-link-btn" id="btnResetRules">清空重选</button>
+            <button type="button" class="dark-link-btn" id="btnOpenFeedback">选项不够贴切？提建议</button>
+          </div>
+        </div>
+
+        <div class="rules-grid reveal reveal-delay-2" id="rulesGrid" role="group" aria-label="核心两点底线选项"></div>
+
+        <div class="obsidian-cta-row reveal reveal-delay-3">
+          <a href="#discover" class="btn-white-pill">
+            <span>查看匹配的精选档案</span>
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Apple 瓷银区：分龄筛选 + 精选推荐档案 -->
+    <section class="discover-section" id="discover">
+      <div class="container">
+        <div class="section-heading-center reveal">
+          <h2 class="section-title">为你甄选，同频的另一半。</h2>
+          <p class="section-desc">按你锁定的 2 项底线实时排序，支持按 70 后、80 后、90 后、城市与子女情况快速筛选。</p>
+        </div>
+
+        <div class="sticky-filter-bar reveal reveal-delay-1">
+          <div class="filter-top-row">
+            <div class="locked-rules" id="lockedRules"></div>
+            <span class="result-count">共 <strong id="resultCount">0</strong> 位合适朋友</span>
+          </div>
+          <div class="filter-controls-row">
+            <select class="filter-select" id="filterDecade" aria-label="按年代筛选">
+              <option value="all">全部年代（70–90 后）</option>
+              <option value="70 后">70 后</option>
+              <option value="80 后">80 后</option>
+              <option value="90 后">90 后</option>
+            </select>
+            <select class="filter-select" id="filterCity" aria-label="按城市筛选">
+              <option value="all">全部城市</option>
+              <option value="上海">上海</option>
+              <option value="北京">北京</option>
+              <option value="杭州">杭州</option>
+              <option value="成都">成都</option>
+              <option value="深圳">深圳</option>
+            </select>
+            <select class="filter-select" id="filterKids" aria-label="按子女情况筛选">
+              <option value="all">子女情况不限</option>
+              <option value="no">无孩</option>
+              <option value="yes">有孩</option>
+            </select>
+            <select class="filter-select" id="filterSort" aria-label="排序方式">
+              <option value="match">契合度优先</option>
+              <option value="active">最近活跃优先</option>
+            </select>
+            <label class="switch-label">
+              <input type="checkbox" id="filterFullOnly" />
+              <span>仅看全满足 2 项</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="profiles-grid" id="profilesGrid"></div>
+      </div>
+    </section>
+
+    <!-- 4. Apple Bento Grid：延迟核验与隐私设计 -->
+    <section class="bento-section" id="privacy">
+      <div class="container">
+        <div class="section-heading-center reveal">
+          <h2 class="section-title">先看合不合适，再交出信任。</h2>
+          <p class="section-desc">我们把繁琐却关键的实名与婚况核验移到双向有意之后，兼顾低门槛初筛与深聊安全。</p>
+        </div>
+
+        <div class="bento-grid">
+          <div class="bento-card dark bento-span-2 reveal">
+            <div>
+              <h3>四步闭环，把隐私留给自己</h3>
+              <p>相比进门就强制上传证件的传统相亲平台，延迟核验让每一位再婚用户都能从容迈出第一步。</p>
+            </div>
+            <div class="flow-track">
+              <div class="flow-step-chip">
+                <strong>01 定底线</strong>
+                <span>选出 2 项核心原则</span>
+              </div>
+              <div class="flow-step-chip">
+                <strong>02 安心初筛</strong>
+                <span>无需实名先看合拍度</span>
+              </div>
+              <div class="flow-step-chip highlight">
+                <strong>03 双向核验</strong>
+                <span>互相有意再快捷核验</span>
+              </div>
+              <div class="flow-step-chip">
+                <strong>04 安全轻聊</strong>
+                <span>点亮徽章再深入沟通</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bento-card accent reveal reveal-delay-1">
+            <span class="bento-art-word">零公开</span>
+            <div>
+              <h3>不保存原始证件影像</h3>
+              <p>未来接入合规第三方认证接口，平台仅接收并展示「已核验」状态，双方互不可见身份证号、手机号与详细住址。</p>
+            </div>
+          </div>
+
+          <div class="bento-card reveal reveal-delay-2">
+            <div class="float-icon trust" style="width:44px;height:44px;border-radius:12px;">
+              <svg class="icon" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <div>
+              <h3>防熟人打扰机制</h3>
+              <p>默认禁止搜索引擎收录个人主页，规划同城隐身与联系人屏蔽功能，避免同事、亲戚或前任偶遇尴尬。</p>
+            </div>
+          </div>
+
+          <div class="bento-card bento-span-2 reveal">
+            <div>
+              <h3>懂 70 后、80 后，也懂 90 后的不同节奏</h3>
+              <p>再婚人群跨度大，需求截然不同。平台通过分龄筛选与可迭代的核心底线选项，避免所有人挤在同一套模板里。</p>
+            </div>
+            <div class="decade-row">
+              <div class="decade-badge-lg">
+                <strong>70 后</strong>
+                <span>重视家庭边界、财产清爽与健康陪伴</span>
+              </div>
+              <div class="decade-badge-lg">
+                <strong>80 后</strong>
+                <span>聚焦子女抚养共识、同城定居与责任担当</span>
+              </div>
+              <div class="decade-badge-lg">
+                <strong>90 后</strong>
+                <span>看重情绪稳定、慢节奏了解与平等松弛</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 常见问题 -->
+    <section class="faq-section" id="faq">
+      <div class="container faq-layout">
+        <div class="reveal">
+          <h2 class="section-title">常见问题</h2>
+          <p class="section-desc">关于底线机制、年龄覆盖与隐私安全的直接解答。</p>
+        </div>
+        <div class="faq-list reveal reveal-delay-1" id="faqList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Apple 风格极简页脚 -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>伴程</h4>
+          <p style="margin:0;line-height:1.65;max-width:28ch;">面向 70 后、80 后与 90 后离异单身人士的诚意交友平台。少一点套路与焦虑，多一点清楚与体面。</p>
+        </div>
+        <div class="footer-col">
+          <h4>快速导航</h4>
+          <ul>
+            <li><a href="#rules">两点底线</a></li>
+            <li><a href="#discover">精选档案</a></li>
+            <li><button type="button" class="footer-link-btn" id="footerOpenIntent">意向中心</button></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>安全与隐私</h4>
+          <ul>
+            <li><a href="#privacy">先匹配后实名</a></li>
+            <li><a href="#faq">常见问题</a></li>
+            <li><button type="button" class="footer-link-btn" id="footerOpenFeedback">建议补充新选项</button></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>关于平台</h4>
+          <ul>
+            <li><button type="button" class="footer-link-btn" id="footerOpenTerms">服务条款与隐私说明</button></li>
+            <li><span>服务时间 09:00–21:00</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>版权所有 © 2026 伴程</span>
+        <span>页面中的嘉宾档案与核验步骤均用于当前交互体验</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 右侧滑出式完整档案抽屉 -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="profile-drawer" id="profileDrawer" aria-hidden="true" aria-label="嘉宾完整档案">
+    <div class="drawer-header">
+      <h3>完整档案</h3>
+      <button type="button" class="icon-close-btn" id="btnCloseDrawer" aria-label="关闭档案抽屉">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="drawer-scroll">
+      <div class="drawer-hero-img" id="drawerHeroImg"></div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </div>
+    <div class="drawer-footer" id="drawerFooter"></div>
+  </aside>
+
+  <!-- 意向中心 / 核验 / 轻聊弹窗 -->
+  <div class="modal-backdrop" id="intentModal" hidden aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="intentModalTitle">
+      <div class="modal-header">
+        <h3 id="intentModalTitle">意向中心</h3>
+        <button type="button" class="icon-close-btn" data-close-modal="intentModal" aria-label="关闭弹窗">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="intentModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 我的档案弹窗 -->
+  <div class="modal-backdrop" id="profileFormModal" hidden aria-hidden="true">
+    <div class="modal-card modal-sm" role="dialog" aria-modal="true" aria-labelledby="pfTitle">
+      <div class="modal-header">
+        <h3 id="pfTitle">我的档案</h3>
+        <button type="button" class="icon-close-btn" data-close-modal="profileFormModal" aria-label="关闭弹窗">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="profileForm">
+          <div class="form-group">
+            <label class="form-label" for="pfNickname">昵称</label>
+            <input type="text" id="pfNickname" class="form-control" maxlength="16" required />
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="pfDecade">年代</label>
+              <select id="pfDecade" class="form-control">
+                <option value="70 后">70 后</option>
+                <option value="80 后">80 后</option>
+                <option value="90 后">90 后</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pfCity">常驻城市</label>
+              <select id="pfCity" class="form-control">
+                <option value="上海">上海</option>
+                <option value="北京">北京</option>
+                <option value="杭州">杭州</option>
+                <option value="成都">成都</option>
+                <option value="深圳">深圳</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pfStatus">当前婚育状态</label>
+            <select id="pfStatus" class="form-control">
+              <option value="离异无孩">离异无孩</option>
+              <option value="离异有孩（随我生活）">离异有孩（随我生活）</option>
+              <option value="离异有孩（子女已独立）">离异有孩（子女已独立）</option>
+              <option value="离异有孩（随对方生活）">离异有孩（随对方生活）</option>
+            </select>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn-outline-sm" data-close-modal="profileFormModal">取消</button>
+            <button type="submit" class="btn-apple-primary" style="height:36px;font-size:13px;">保存档案</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 补充选项建议弹窗 -->
+  <div class="modal-backdrop" id="feedbackModal" hidden aria-hidden="true">
+    <div class="modal-card modal-sm" role="dialog" aria-modal="true" aria-labelledby="fbTitle">
+      <div class="modal-header">
+        <h3 id="fbTitle">建议补充新选项</h3>
+        <button type="button" class="icon-close-btn" data-close-modal="feedbackModal" aria-label="关闭弹窗">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0 0 12px;font-size:13.5px;color:var(--ink-secondary);">
+          现有 8 项固定底线如有遗漏，欢迎直接提出，我们会结合 70/80/90 后用户的集中反馈持续迭代。
+        </p>
+        <form id="feedbackForm">
+          <div class="form-group">
+            <label class="form-label" for="feedbackText">你想增加或调整哪一项？</label>
+            <textarea id="feedbackText" class="form-control" rows="4" placeholder="例如：双方父母养老安排、是否养宠物、出差频率、异地探望等" required></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn-outline-sm" data-close-modal="feedbackModal">取消</button>
+            <button type="submit" class="btn-apple-primary" style="height:36px;font-size:13px;">提交建议</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 服务条款与隐私说明弹窗 -->
+  <div class="modal-backdrop" id="termsModal" hidden aria-hidden="true">
+    <div class="modal-card modal-sm" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+      <div class="modal-header">
+        <h3 id="termsTitle">服务条款与隐私说明</h3>
+        <button type="button" class="icon-close-btn" data-close-modal="termsModal" aria-label="关闭弹窗">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" style="font-size:14px;line-height:1.7;color:var(--ink-secondary);">
+        <p style="margin-top:0;">1. 浏览与初筛阶段无需上传身份证或婚况证明，仅按你选定的 2 项底线实时排序。</p>
+        <p>2. 实名与婚况核验在双方彼此表达意向后触发，正式版将通过合规第三方认证服务完成，平台不对外公开原始证件影像。</p>
+        <p style="margin-bottom:0;">3. 当前页面数据与轻聊记录均保存在本地浏览器，用于体验完整产品交互。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
